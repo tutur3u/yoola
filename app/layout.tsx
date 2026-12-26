@@ -7,6 +7,7 @@ import { dehydrate, QueryClient } from "@tanstack/react-query";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { connection } from "next/server";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
   title: "Yol Yoola Archive",
   description: "Archive and showcase of Yol Yoola artworks and writings.",
 };
+
+// Refresh stored pages in the background after this many seconds.
+export const revalidate = 60;
 
 function getYoolaDeliveryQueryKey(workspaceId: string, apiBaseUrl: string) {
   return ["yoola", "delivery", apiBaseUrl, workspaceId] as const;
@@ -53,10 +57,17 @@ export default async function RootLayout({
     },
   });
 
+  const deliveryQueryKey = getYoolaDeliveryQueryKey(workspaceId, apiBaseUrl);
+
   await queryClient.prefetchQuery({
-    queryKey: getYoolaDeliveryQueryKey(workspaceId, apiBaseUrl),
+    queryKey: deliveryQueryKey,
     queryFn: () => client.externalProjects.getDelivery(workspaceId),
   });
+
+  // Only pages rendered with delivery data may enter the page cache.
+  if (queryClient.getQueryData(deliveryQueryKey) === undefined) {
+    await connection();
+  }
 
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable} ${mono.variable}`}>
