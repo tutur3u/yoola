@@ -49,6 +49,16 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Cloudflare Workers
+
+The site runs as a Worker. `vite.config.ts` builds it with vinext, and `wrangler.jsonc` holds the Worker settings.
+
+- `bun run build:cf` builds into `dist/`.
+- `bun run check:cf` checks the required Worker settings.
+- `bun run upload:cf` checks, builds and uploads a new version without sending traffic to it.
+
+Keep both compatibility flags in `wrangler.jsonc`. `global_fetch_strictly_public` sends the delivery requests to the public address of the platform.
+
 ## Integration Notes
 
 - Gallery content is sourced from EPM `loadingData.artworks`.

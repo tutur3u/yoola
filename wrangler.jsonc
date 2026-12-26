@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site-yoola",
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-11-21",
+  // Both flags are required; lib/worker-config.test.ts checks them.
+  // global_fetch_strictly_public sends delivery requests to the platform's public address.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The route of the site is managed outside this repository.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"]
+  },
+  // Values are set with `wrangler secret put`; only the names live here.
+  "secrets": {
+    "required": ["TUTURUUU_YOOLA_WORKSPACE_ID", "YOOLA_APP_SECRET"]
+  }
+}

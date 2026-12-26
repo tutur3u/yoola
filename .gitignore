@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cloudflare workers build
+/dist/
+.vinext/
+.wrangler/
+.dev.vars*
