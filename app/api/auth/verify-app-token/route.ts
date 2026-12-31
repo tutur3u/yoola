@@ -1,4 +1,5 @@
 import { getYoolaApiBaseUrl, getYoolaWorkspaceId } from "@/lib/archive-data";
+import { platformFetch } from "@/lib/platform-fetch";
 import { getYoolaAppId, getYoolaAppSecret } from "@/lib/yoola-auth-paths";
 import { setYoolaSessionCookie, type YoolaAdminSession } from "@/lib/yoola-session";
 import { type NextRequest, NextResponse } from "next/server";
@@ -41,7 +42,7 @@ async function readExchangeError(response: Response) {
 }
 
 async function exchangeCrossAppToken(token: string) {
-  const response = await fetch(`${normalizeApiBaseUrl()}/auth/app-token/exchange`, {
+  const response = await platformFetch(`${normalizeApiBaseUrl()}/auth/app-token/exchange`, {
     body: JSON.stringify({
       appId: getYoolaAppId(),
       appSecret: getYoolaAppSecret(),

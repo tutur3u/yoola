@@ -63,10 +63,9 @@ describe("yoola session validation", () => {
       expect(String(calls[0]?.input)).toBe(
         "https://platform.example.com/api/v1/workspaces/ws-linked/external-projects/summary",
       );
-      expect(calls[0]?.init?.headers).toMatchObject({
-        Accept: "application/json",
-        Authorization: "Bearer app-token",
-      });
+      const headers = new Headers(calls[0]?.init?.headers);
+      expect(headers.get("accept")).toBe("application/json");
+      expect(headers.get("authorization")).toBe("Bearer app-token");
     });
   }
 });

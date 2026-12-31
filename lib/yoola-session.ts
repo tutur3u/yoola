@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { getYoolaApiBaseUrl, getYoolaWorkspaceId } from "@/lib/archive-data";
+import { platformFetch } from "@/lib/platform-fetch";
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 
@@ -89,7 +90,7 @@ function getYoolaSessionValidationUrl(workspaceId: string) {
 
 async function validateYoolaSession(session: YoolaAdminSession) {
   try {
-    const response = await fetch(getYoolaSessionValidationUrl(session.workspaceId), {
+    const response = await platformFetch(getYoolaSessionValidationUrl(session.workspaceId), {
       cache: "no-store",
       headers: {
         Accept: "application/json",

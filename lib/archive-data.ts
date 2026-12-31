@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { platformFetch } from "@/lib/platform-fetch";
 import {
   buildEpmNavigationItems,
   createTuturuuuClient,
@@ -153,9 +154,8 @@ async function createClient(baseUrl: string) {
   return createTuturuuuClient({
     baseUrl,
     fetch: (input, init) =>
-      fetch(input, {
+      platformFetch(input, {
         ...init,
-        cache: "force-cache",
         next: { revalidate: DELIVERY_REVALIDATE_SECONDS },
       }),
   });

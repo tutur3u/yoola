@@ -1,4 +1,5 @@
 import { getYoolaApiBaseUrl, getYoolaWorkspaceId } from "@/lib/archive-data";
+import { platformFetch } from "@/lib/platform-fetch";
 import { getYoolaAdminSession } from "@/lib/yoola-admin-api";
 import { NextResponse } from "next/server";
 
@@ -71,7 +72,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ asse
 
   const { assetId } = await params;
   const workspaceId = getYoolaWorkspaceId();
-  const upstream = await fetch(buildAssetUrl(request, workspaceId, assetId), {
+  const upstream = await platformFetch(buildAssetUrl(request, workspaceId, assetId), {
     cache: "no-store",
     headers: {
       Authorization: `${session.tokenType} ${session.accessToken}`,

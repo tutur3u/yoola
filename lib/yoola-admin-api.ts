@@ -1,4 +1,5 @@
 import { getYoolaApiBaseUrl, getYoolaWorkspaceId } from "@/lib/archive-data";
+import { platformFetch } from "@/lib/platform-fetch";
 import { getYoolaSessionFromCookies, type YoolaAdminSession } from "@/lib/yoola-session";
 import { revalidatePath } from "next/cache";
 
@@ -146,7 +147,7 @@ async function fetchTuturuuuApi<T>({
     requestBody = JSON.stringify(body);
   }
 
-  const response = await fetch(`${normalizeApiBaseUrl()}${path}`, {
+  const response = await platformFetch(`${normalizeApiBaseUrl()}${path}`, {
     body: requestBody,
     cache: "no-store",
     headers,
