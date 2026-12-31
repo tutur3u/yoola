@@ -14,10 +14,10 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"]
+    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"],
   },
   // Values are set with `wrangler secret put`; only the names live here.
   "secrets": {
-    "required": ["TUTURUUU_YOOLA_WORKSPACE_ID", "YOOLA_APP_SECRET"]
-  }
+    "required": ["TUTURUUU_YOOLA_WORKSPACE_ID", "YOOLA_APP_SECRET"],
+  },
 }

@@ -1,3 +1,5 @@
+import { platformFetch } from "@/lib/platform-fetch";
+
 export type JsonValue =
   | string
   | number
@@ -143,7 +145,9 @@ type TuturuuuClientInstance = {
 };
 
 type TuturuuuModule = {
-  TuturuuuClient: new (config?: TuturuuuClientConfig) => TuturuuuClientInstance;
+  ExternalProjectsClient: new (
+    config?: TuturuuuClientConfig,
+  ) => TuturuuuClientInstance["externalProjects"];
 };
 
 let sdkRuntimePromise: Promise<TuturuuuModule> | null = null;
@@ -157,9 +161,24 @@ async function loadSdkRuntime() {
   return sdkRuntimePromise;
 }
 
-export async function createTuturuuuClient(config?: TuturuuuClientConfig) {
+/**
+ * Creates a client for external project delivery. Public delivery needs no API key, while the
+ * SDK's full client refuses to start without one, so only the delivery client is created.
+ */
+export async function createTuturuuuClient(
+  config?: TuturuuuClientConfig,
+): Promise<TuturuuuClientInstance> {
   const sdk = await loadSdkRuntime();
-  return new sdk.TuturuuuClient(config);
+  const apiKey =
+    config?.apiKey ?? (typeof process !== "undefined" ? process.env.TUTURUUU_API_KEY : undefined);
+
+  return {
+    externalProjects: new sdk.ExternalProjectsClient({
+      ...config,
+      apiKey,
+      fetch: config?.fetch ?? platformFetch,
+    }),
+  };
 }
 
 export function getEpmCollectionNavigationConfig(

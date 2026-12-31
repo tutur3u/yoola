@@ -59,6 +59,8 @@ The site runs as a Worker. `vite.config.ts` builds it with vinext, and `wrangler
 
 Keep both compatibility flags in `wrangler.jsonc`. `global_fetch_strictly_public` sends the delivery requests to the public address of the platform.
 
+Workers send no `User-Agent` on their own. Server code calls the platform through `lib/platform-fetch.ts`, which adds one. Public delivery needs no `TUTURUUU_API_KEY`.
+
 ## Integration Notes
 
 - Gallery content is sourced from EPM `loadingData.artworks`.

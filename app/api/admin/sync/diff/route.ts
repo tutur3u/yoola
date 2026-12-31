@@ -1,4 +1,5 @@
 import { getYoolaApiBaseUrl, getYoolaWorkspaceId } from "@/lib/archive-data";
+import { platformFetch } from "@/lib/platform-fetch";
 import { getYoolaAdminSession } from "@/lib/yoola-admin-api";
 import { linkPublicFolderAssets } from "@/lib/tuturuuu-public-folder-sync";
 import { yoolaExternalProjectManifest } from "@/lib/yoola-external-project-manifest";
@@ -22,7 +23,7 @@ export async function POST() {
   const workspaceId = getYoolaWorkspaceId();
   const apiBaseUrl = getYoolaApiBaseUrl();
   const manifest = linkPublicFolderAssets(yoolaExternalProjectManifest);
-  const setupResponse = await fetch(
+  const setupResponse = await platformFetch(
     `${apiBaseUrl.replace(/\/+$/, "")}/workspaces/${encodeURIComponent(
       workspaceId,
     )}/external-projects/setup`,
@@ -45,7 +46,7 @@ export async function POST() {
     );
   }
 
-  const response = await fetch(
+  const response = await platformFetch(
     `${apiBaseUrl.replace(/\/+$/, "")}/workspaces/${encodeURIComponent(
       workspaceId,
     )}/external-projects/sync/diff`,
